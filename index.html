@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steel Man Gym — Edappadi, Tamil Nadu | Build Strength. Be Unstoppable.</title>
+
+  <!-- ══ FAVICON: Red dumbbell in browser tab ══ -->
+  <link rel="icon" href="images/logo.png.png" type="image/svg+xml">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --red:#e8000d; --red-dark:#b0000a; --red-glow:rgba(232,0,13,0.6);
+      --black:#0a0a0a; --dark:#111111; --dark2:#1a1a1a;
+      --white:#ffffff; --gray:#aaaaaa;
+      --font-head:'Bebas Neue',sans-serif;
+      --font-body:'Montserrat',sans-serif;
+      --tr:0.35s cubic-bezier(0.25,0.8,0.25,1);
+      --r:6px;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;}
+    ::-webkit-scrollbar{width:6px;} ::-webkit-scrollbar-track{background:var(--black);} ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px;}
+    img{display:block;max-width:100%;} a{text-decoration:none;color:inherit;} ul{list-style:none;}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+    .section-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+    .section-title{font-family:var(--font-head);font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:1px;}
+    .section-sub{color:var(--gray);font-size:15px;max-width:520px;margin-top:12px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 34px;border-radius:2px;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;transition:var(--tr);}
+    .btn-primary{background:var(--red);color:var(--white);box-shadow:0 0 30px var(--red-glow);}
+    .btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 0 50px var(--red-glow);}
+    .btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.5);}
+    .btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,0.08);transform:translateY(-2px);}
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal-left.visible,.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+    /* ════════════════════════════════════════
+       LOGO COMPONENT
+       Used in: Navbar · Footer
+    ════════════════════════════════════════ */
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Red box with SVG dumbbell */
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--red);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px var(--red-glow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Shine overlay */
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, transparent 55%);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .logo-icon svg {
+      width: 28px;
+      height: 13px;
+      position: relative;
+      z-index: 1;
+    }
+    .site-logo:hover .logo-icon {
+      transform: rotate(-8deg) scale(1.12);
+      box-shadow: 0 0 28px var(--red-glow);
+    }
+
+    /* Text */
+    .logo-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo-name {
+      font-family: var(--font-head);
+      font-size: 21px;
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-name .logo-red { color: var(--red); }
+    .logo-sub {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      margin-top: 3px;
+    }
+
+    /* Footer variant — slightly larger */
+    .site-logo.logo-footer .logo-icon { width: 46px; height: 46px; border-radius: 8px; }
+    .site-logo.logo-footer .logo-icon svg { width: 32px; height: 15px; }
+    .site-logo.logo-footer .logo-name { font-size: 26px; letter-spacing: 2.5px; }
+    .site-logo.logo-footer .logo-sub  { font-size: 9px; letter-spacing: 2.5px; margin-top: 4px; }
+
+    /* NAV */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 0;transition:background 0.4s ease,padding 0.4s ease;}
+    #navbar.scrolled{background:rgba(10,10,10,0.97);padding:9px 0;border-bottom:1px solid rgba(232,0,13,0.3);backdrop-filter:blur(10px);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .nav-links{display:flex;gap:22px;align-items:center;}
+    .nav-links a{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.75);transition:color 0.3s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width 0.3s;}
+    .nav-links a:hover{color:var(--white);} .nav-links a:hover::after{width:100%;}
+    .nav-cta{margin-left:6px;padding:10px 20px !important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px;}
+    .hamburger span{display:block;width:26px;height:2px;background:var(--white);transition:var(--tr);}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;flex-direction:column;background:rgba(10,10,10,0.99);padding:16px 24px;border-top:1px solid rgba(232,0,13,0.3);}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{padding:13px 0;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.8);}
+
+    /* HERO */
+    #hero{position:relative;min-height:100vh;background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80');background-size:cover;background-position:center top;background-attachment:fixed;display:flex;flex-direction:column;overflow:hidden;}
+    #hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.65) 50%,rgba(120,0,5,0.5) 100%);}
+    .hero-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:120px 0 60px;}
+    .hero-content{max-width:750px;}
+    .hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px;opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;}
+    .hero-eyebrow span{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);}
+    .hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;background:var(--red);}
+    .hero-eyebrow::before{width:40px;} .hero-eyebrow::after{width:40px;}
+    .hero-title{font-family:var(--font-head);font-size:clamp(52px,9vw,115px);line-height:0.92;letter-spacing:2px;margin-bottom:10px;opacity:0;animation:fadeUp 0.9s ease 0.5s forwards;}
+    .hero-title .accent{color:var(--red);}
+    .hero-tagline{font-size:clamp(13px,1.8vw,19px);font-weight:300;letter-spacing:3px;color:rgba(255,255,255,0.75);margin-bottom:14px;text-transform:uppercase;opacity:0;animation:fadeUp 0.9s ease 0.7s forwards;}
+    .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,0,13,0.15);border:1px solid rgba(232,0,13,0.4);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:30px;opacity:0;animation:fadeUp 0.9s ease 0.85s forwards;}
+    .hero-pill i{color:var(--red);}
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s ease 1s forwards;}
+    .scroll-indicator{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:16px;opacity:0;animation:fadeUp 1s ease 1.5s forwards;}
+    .scroll-indicator span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+    .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes scrollPulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+    /* STATS BAR */
+    .hero-stats-bar{position:relative;z-index:2;width:100%;background:#080808;border-top:2px solid var(--red);opacity:0;animation:fadeUp 0.9s ease 1.2s forwards;}
+    .hero-stats-bar::before{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--red) 30%,#ff4040 50%,var(--red) 70%,transparent 100%);box-shadow:0 0 18px 4px var(--red-glow);}
+    .stats-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);}
+    .stat-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;position:relative;transition:background 0.3s;text-align:center;}
+    .stat-item:hover{background:rgba(232,0,13,0.06);}
+    .stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:22%;height:56%;width:1px;background:linear-gradient(to bottom,transparent,rgba(232,0,13,0.45),transparent);}
+    .stat-value{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,2.8rem);line-height:1;color:var(--white);letter-spacing:0.04em;display:flex;align-items:baseline;justify-content:center;gap:1px;opacity:0;transform:translateY(10px);transition:opacity 0.4s ease,transform 0.4s ease;}
+    .stat-value.visible{opacity:1;transform:translateY(0);}
+    .stat-suffix{font-size:0.58em;color:var(--red);font-family:var(--font-body);font-weight:800;margin-left:2px;}
+    .stat-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#555;margin-top:6px;}
+    @media(max-width:720px){.stats-inner{grid-template-columns:repeat(2,1fr);}.stat-item:nth-child(2)::after,.stat-item:nth-child(4)::after{display:none;}.stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1px solid rgba(232,0,13,0.18);}}
+
+    /* ABOUT */
+    #about{position:relative;padding:120px 0;background:linear-gradient(135deg,#0a0a0a 0%,#120000 50%,#0a0a0a 100%);overflow:hidden;}
+    #about::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(45deg,rgba(232,0,13,0.03) 0px,rgba(232,0,13,0.03) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(255,255,255,0.015) 0px,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 60px);}
+    #about::before{content:'';position:absolute;top:-20%;left:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(232,0,13,0.12) 0%,transparent 65%);pointer-events:none;}
+    .about-inner{position:relative;z-index:2;display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:center;}
+    .about-photo-col{display:flex;flex-direction:column;align-items:center;gap:0;}
+    .about-photo-ring{position:relative;width:340px;height:340px;border-radius:50%;padding:5px;background:conic-gradient(var(--red) 0deg,#ff4040 90deg,var(--red-dark) 180deg,#600 270deg,var(--red) 360deg);box-shadow:0 0 60px rgba(232,0,13,0.5),0 0 120px rgba(232,0,13,0.2),inset 0 0 30px rgba(0,0,0,0.8);animation:ringRotate 8s linear infinite;}
+    @keyframes ringRotate{from{background:conic-gradient(var(--red) 0deg,#ff4040 90deg,var(--red-dark) 180deg,#600 270deg,var(--red) 360deg);}to{background:conic-gradient(var(--red) 360deg,#ff4040 450deg,var(--red-dark) 540deg,#600 630deg,var(--red) 720deg);}}
+    .about-photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #0a0a0a;background:#111;position:relative;}
+    .about-photo-inner img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;}
+    .about-photo-ring:hover .about-photo-inner img{transform:scale(1.05);}
+    .about-exp-badge{position:absolute;bottom:-8px;right:-8px;width:100px;height:100px;border-radius:50%;background:var(--red);border:4px solid #0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px var(--red-glow);z-index:2;}
+    .about-exp-badge-num{font-family:var(--font-head);font-size:26px;line-height:1;color:var(--white);}
+    .about-exp-badge-text{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.85);text-align:center;line-height:1.3;margin-top:2px;}
+    .about-google-pill{margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(232,0,13,0.35);border-radius:30px;padding:10px 20px;backdrop-filter:blur(10px);}
+    .about-google-pill .pill-stars{color:#f5c518;font-size:14px;letter-spacing:2px;}
+    .about-google-pill .pill-text{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);}
+    .about-name-tag{margin-top:14px;text-align:center;}
+    .about-name-tag .master-name{font-family:var(--font-head);font-size:30px;letter-spacing:3px;color:var(--white);line-height:1;}
+    .about-name-tag .master-title{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-top:5px;}
+    .about-name-tag .master-since{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;margin-top:4px;}
+    .about-content-col{padding:0;}
+    .about-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+    .about-eyebrow::before{content:'';width:32px;height:2px;background:var(--red);}
+    .about-eyebrow span{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);}
+    .about-heading{font-family:var(--font-head);font-size:clamp(40px,5vw,68px);line-height:0.95;letter-spacing:1px;color:var(--white);margin-bottom:6px;}
+    .about-heading .red{color:var(--red);}
+    .about-founded{font-size:13px;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .about-founded span{color:var(--red);}
+    .about-para{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.95;margin-bottom:16px;}
+    .about-para strong{color:var(--white);font-weight:700;}
+    .about-quote{margin:24px 0 30px;padding:18px 22px;border-left:3px solid var(--red);background:rgba(232,0,13,0.06);border-radius:0 var(--r) var(--r) 0;font-size:13px;font-style:italic;color:rgba(255,255,255,0.65);line-height:1.8;}
+    .about-quote::before{content:'\201C';color:var(--red);font-size:24px;line-height:0;vertical-align:-8px;margin-right:4px;}
+    .about-features-new{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+    .about-feature-new{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r);font-size:12px;font-weight:600;letter-spacing:0.3px;transition:border-color 0.3s,background 0.3s;}
+    .about-feature-new:hover{border-color:rgba(232,0,13,0.4);background:rgba(232,0,13,0.06);}
+    .about-feature-new i{color:var(--red);font-size:14px;flex-shrink:0;}
+    .about-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;align-items:center;}
+    .about-founded-year{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 20px;border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);background:rgba(255,255,255,0.03);}
+    .about-founded-year .fy-num{font-family:var(--font-head);font-size:28px;color:var(--red);line-height:1;}
+    .about-founded-year .fy-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+    @media(max-width:1000px){.about-inner{grid-template-columns:1fr;gap:50px;}.about-photo-col{margin:0 auto;}}
+    @media(max-width:480px){.about-photo-ring{width:270px;height:270px;}.about-features-new{grid-template-columns:1fr;}.about-cta-row{flex-direction:column;align-items:flex-start;}}
+
+    /* MEMBERSHIP */
+    #membership{padding:120px 0;background:var(--black);}
+    .membership-header{text-align:center;margin-bottom:60px;}
+    .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+    .plan-card{position:relative;background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:42px 34px;transition:var(--tr);}
+    .plan-card:hover{border-color:rgba(232,0,13,0.4);transform:translateY(-6px);}
+    .plan-card.popular{background:linear-gradient(145deg,#1c0000,#200000);border-color:var(--red);box-shadow:0 0 60px rgba(232,0,13,0.25);transform:scale(1.03);}
+    .plan-card.popular:hover{transform:scale(1.03) translateY(-6px);}
+    .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:var(--white);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:5px 18px;border-radius:20px;white-space:nowrap;}
+    .plan-name{font-family:var(--font-head);font-size:28px;letter-spacing:2px;margin-bottom:6px;}
+    .plan-desc{font-size:13px;color:var(--gray);margin-bottom:26px;}
+    .plan-price{margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .plan-price-cta{font-family:var(--font-head);font-size:42px;line-height:1;color:var(--white);}
+    .plan-price-period{font-size:13px;color:var(--gray);margin-top:6px;}
+    .plan-features{margin-bottom:30px;}
+    .plan-feature{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .plan-feature i{font-size:13px;width:18px;text-align:center;}
+    .yes{color:var(--red);} .no{color:rgba(255,255,255,0.22);} .no-text{color:rgba(255,255,255,0.28);}
+    .plan-btn{width:100%;justify-content:center;}
+
+    /* ACHIEVERS */
+    #achievers{padding:120px 0;background:var(--dark2);position:relative;overflow:hidden;}
+    #achievers::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse at center,rgba(232,0,13,0.07) 0%,transparent 70%);pointer-events:none;}
+    .achievers-header{text-align:center;margin-bottom:18px;position:relative;z-index:2;}
+    .achievers-count-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(232,0,13,0.12);border:1px solid rgba(232,0,13,0.4);border-radius:30px;padding:8px 22px;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin:0 auto 22px;width:fit-content;}
+    .achievers-count-badge i{color:var(--red);}
+    .achievers-subtitle{text-align:center;font-size:14px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:56px;position:relative;z-index:2;}
+    .achievers-subtitle span{color:var(--red);}
+    .achievers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:2;}
+    .achiever-item{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--dark);opacity:0;transform:translateY(30px) scale(0.97);transition:opacity 0.6s ease,transform 0.6s ease,box-shadow 0.4s ease;}
+    .achiever-item.visible{opacity:1;transform:translateY(0) scale(1);}
+    .achiever-item:nth-child(1){transition-delay:0.05s;}.achiever-item:nth-child(2){transition-delay:0.12s;}.achiever-item:nth-child(3){transition-delay:0.19s;}.achiever-item:nth-child(4){transition-delay:0.26s;}.achiever-item:nth-child(5){transition-delay:0.33s;}.achiever-item:nth-child(6){transition-delay:0.40s;}.achiever-item:nth-child(7){transition-delay:0.47s;}.achiever-item:nth-child(8){transition-delay:0.54s;}.achiever-item:nth-child(9){transition-delay:0.61s;}.achiever-item:nth-child(10){transition-delay:0.68s;}
+    .achiever-item.feat-col{grid-column:span 2;}
+    .achiever-img-wrap{width:100%;height:100%;min-height:220px;position:relative;}
+    .achiever-item.feat-col .achiever-img-wrap{min-height:300px;}
+    .achiever-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.55s cubic-bezier(0.25,0.8,0.25,1);}
+    .achiever-item:hover .achiever-img-wrap img{transform:scale(1.09);}
+    .achiever-item:hover{box-shadow:0 0 0 2px var(--red),0 0 32px rgba(232,0,13,0.5),0 20px 50px rgba(0,0,0,0.6);}
+    .achiever-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.04) 60%);transition:background 0.4s;z-index:2;}
+    .achiever-item:hover .achiever-overlay{background:linear-gradient(to top,rgba(175,0,0,0.75) 0%,rgba(0,0,0,0.18) 60%);}
+    .achiever-label{position:absolute;bottom:14px;left:14px;z-index:3;display:flex;flex-direction:column;gap:4px;transform:translateY(8px);opacity:0;transition:opacity 0.35s ease,transform 0.35s ease;}
+    .achiever-item:hover .achiever-label{opacity:1;transform:translateY(0);}
+    .achiever-label-name{font-family:var(--font-head);font-size:18px;letter-spacing:1px;color:var(--white);line-height:1;}
+    .achiever-label-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);}
+    .achiever-badge{position:absolute;top:12px;right:12px;z-index:3;background:rgba(232,0,13,0.9);color:var(--white);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:3px;backdrop-filter:blur(4px);}
+    .achievers-cta{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:50px;flex-wrap:wrap;position:relative;z-index:2;}
+    .achievers-note{text-align:center;font-size:12px;color:rgba(255,255,255,0.3);margin-top:18px;letter-spacing:1px;}
+    .achievers-note i{color:var(--red);margin-right:5px;}
+    @media(max-width:1100px){.achievers-grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:768px){.achievers-grid{grid-template-columns:repeat(2,1fr);gap:12px;}.achiever-img-wrap{min-height:180px !important;}}
+    @media(max-width:480px){.achievers-grid{grid-template-columns:1fr 1fr;gap:10px;}.achiever-item.feat-col{grid-column:span 2;}.achiever-label-name{font-size:14px;}}
+
+    /* TESTIMONIALS */
+    #testimonials{position:relative;padding:120px 0;background-image:url('https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=1920&q=80');background-size:cover;background-position:center;background-attachment:fixed;overflow:hidden;}
+    #testimonials::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.92) 0%,rgba(80,0,0,0.75) 50%,rgba(0,0,0,0.92) 100%);}
+    .testimonials-inner{position:relative;z-index:2;}
+    .testimonials-header{text-align:center;margin-bottom:16px;}
+    .google-rating-bar{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:60px;}
+    .google-rating-num{font-family:var(--font-head);font-size:54px;color:var(--white);line-height:1;}
+    .google-rating-right{display:flex;flex-direction:column;gap:4px;}
+    .google-stars-big{color:#f5c518;font-size:22px;letter-spacing:2px;}
+    .google-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+    .slider-wrapper{position:relative;max-width:780px;margin:0 auto;}
+    .slider-quote-mark{font-family:Georgia,serif;font-size:160px;line-height:1;color:var(--red);opacity:0.18;position:absolute;top:-30px;left:-10px;pointer-events:none;z-index:0;user-select:none;}
+    .slider-track{position:relative;overflow:hidden;border-radius:var(--r);min-height:280px;}
+    .review-slide{position:absolute;inset:0;display:flex;flex-direction:column;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-top:3px solid var(--red);padding:40px 44px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--r);z-index:0;opacity:0;transform:translateX(60px);transition:opacity 0.55s cubic-bezier(0.4,0,0.2,1),transform 0.55s cubic-bezier(0.4,0,0.2,1);pointer-events:none;}
+    .review-slide.active{opacity:1;transform:translateX(0);z-index:2;pointer-events:auto;}
+    .review-slide.exit{opacity:0;transform:translateX(-60px);z-index:1;pointer-events:none;}
+    .slide-top{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+    .slide-avatar{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:26px;border:2px solid var(--red);flex-shrink:0;}
+    .slide-name{font-weight:700;font-size:16px;letter-spacing:0.3px;}
+    .slide-stars{color:#f5c518;font-size:14px;letter-spacing:3px;margin-top:3px;}
+    .slide-meta{font-size:11px;color:var(--gray);letter-spacing:1px;margin-top:2px;}
+    .slide-quote{position:relative;z-index:1;font-size:15px;line-height:1.85;color:rgba(255,255,255,0.88);font-style:italic;flex:1;}
+    .slide-quote::before{content:'\201C';color:var(--red);font-size:28px;line-height:0;vertical-align:-10px;margin-right:5px;}
+    .slide-badge{display:flex;align-items:center;gap:7px;margin-top:20px;font-size:11px;color:var(--gray);font-weight:600;letter-spacing:1px;}
+    .slide-badge i{color:#4285F4;}
+    .slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(232,0,13,0.15);border:1px solid rgba(232,0,13,0.5);color:var(--white);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.3s,box-shadow 0.3s,transform 0.3s;}
+    .slider-arrow:hover{background:var(--red);box-shadow:0 0 24px var(--red-glow);transform:translateY(-50%) scale(1.1);}
+    .slider-arrow.prev{left:-70px;} .slider-arrow.next{right:-70px;}
+    .slider-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:32px;}
+    .slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);border:none;cursor:pointer;transition:background 0.35s,transform 0.35s,width 0.35s;padding:0;}
+    .slider-dot.active{background:var(--red);transform:scale(1.25);width:24px;border-radius:4px;box-shadow:0 0 10px var(--red-glow);}
+    .slider-progress{height:2px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:20px;overflow:hidden;max-width:780px;margin-left:auto;margin-right:auto;}
+    .slider-progress-fill{height:100%;background:var(--red);width:0%;border-radius:2px;transition:width linear;box-shadow:0 0 8px var(--red-glow);}
+    .slide-counter{text-align:center;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(255,255,255,0.3);text-transform:uppercase;}
+    .slide-counter span{color:var(--red);}
+    .testimonials-cta{text-align:center;margin-top:48px;}
+
+    /* GALLERY */
+    #gallery{padding:120px 0;background:var(--dark);}
+    .gallery-header{text-align:center;margin-bottom:60px;}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,240px);gap:12px;}
+    .gallery-item{position:relative;overflow:hidden;cursor:pointer;border-radius:var(--r);}
+    .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+    .gallery-item:nth-child(5){grid-column:span 2;}
+    .gallery-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 0.6s ease;}
+    .gallery-overlay{position:absolute;inset:0;background:rgba(232,0,13,0);display:flex;align-items:center;justify-content:center;transition:background 0.4s;z-index:2;}
+    .gallery-overlay i{font-size:28px;color:white;opacity:0;transform:scale(0.5);transition:opacity 0.4s,transform 0.4s;}
+    .gallery-item:hover .gallery-bg{transform:scale(1.08);}
+    .gallery-item:hover .gallery-overlay{background:rgba(232,0,13,0.5);}
+    .gallery-item:hover .gallery-overlay i{opacity:1;transform:scale(1);}
+
+    /* CONTACT */
+    #contact{position:relative;padding:120px 0;background-image:url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1920&q=80');background-size:cover;background-position:center;background-attachment:fixed;}
+    #contact::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.78) 100%);}
+    .contact-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+    .contact-details{margin-top:34px;display:flex;flex-direction:column;gap:18px;}
+    .contact-detail{display:flex;align-items:flex-start;gap:16px;}
+    .contact-detail-icon{width:44px;height:44px;background:rgba(232,0,13,0.15);border:1px solid rgba(232,0,13,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:15px;flex-shrink:0;margin-top:2px;}
+    .contact-detail-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+    .contact-detail-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;}
+    .contact-detail-text a{color:rgba(255,255,255,0.75);transition:color 0.3s;}.contact-detail-text a:hover{color:var(--red);}
+    .map-wrap{margin-top:26px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(232,0,13,0.4);}
+    .map-wrap iframe{display:block;width:100%;height:420px;border:0;border-radius:12px;}
+    .map-open-link{display:flex;justify-content:center;margin-top:10px;}
+    .map-open-link a{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:6px;}
+    .contact-form-wrap{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(20px);padding:44px 40px;border-radius:var(--r);}
+    .form-title{font-family:var(--font-head);font-size:30px;margin-bottom:26px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-group{margin-bottom:15px;}
+    .form-group label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:7px;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:2px;padding:12px 15px;color:var(--white);font-family:var(--font-body);font-size:13px;transition:border-color 0.3s,background 0.3s;outline:none;}
+    .form-group select option{background:var(--dark2);}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red);background:rgba(255,255,255,0.12);}
+    .form-group textarea{resize:vertical;min-height:95px;}
+    .form-submit{width:100%;justify-content:center;margin-top:6px;font-size:13px;padding:15px;}
+    .form-success{display:none;text-align:center;padding:20px;color:var(--red);font-weight:700;letter-spacing:2px;}
+    .wa-box{margin-top:22px;padding:15px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.3);border-radius:var(--r);display:flex;align-items:center;gap:12px;}
+    .wa-box i{font-size:22px;color:#25D366;flex-shrink:0;}
+    .wa-box-label{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:3px;}
+    .wa-box a{font-size:13px;color:#25D366;font-weight:600;}
+
+    /* FOOTER */
+    footer{background:#050505;border-top:1px solid rgba(255,255,255,0.05);padding:70px 0 26px;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:54px;}
+    .footer-brand-desc{font-size:13px;color:var(--gray);line-height:1.8;margin:16px 0 20px;max-width:260px;}
+    .footer-socials{display:flex;gap:10px;}
+    .footer-socials a{width:38px;height:38px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gray);transition:var(--tr);}
+    .footer-socials a:hover{background:var(--red);border-color:var(--red);color:var(--white);transform:translateY(-3px);box-shadow:0 6px 20px var(--red-glow);}
+    .footer-col h4{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin-bottom:18px;}
+    .footer-col ul{display:flex;flex-direction:column;gap:10px;}
+    .footer-col ul li a{font-size:13px;color:var(--gray);transition:color 0.3s,padding-left 0.3s;display:flex;align-items:center;gap:8px;}
+    .footer-col ul li a::before{content:'';width:0;height:1px;background:var(--red);transition:width 0.3s;}
+    .footer-col ul li a:hover{color:var(--white);padding-left:8px;}.footer-col ul li a:hover::before{width:12px;}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .footer-copy{font-size:12px;color:rgba(255,255,255,0.3);}.footer-copy span{color:var(--red);}
+    .footer-bottom-links{display:flex;gap:22px;}
+    .footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.3);transition:color 0.3s;}.footer-bottom-links a:hover{color:var(--white);}
+    #backToTop{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--red);color:var(--white);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;z-index:999;opacity:0;transform:translateY(20px);transition:opacity 0.4s,transform 0.4s,box-shadow 0.3s;box-shadow:0 4px 20px var(--red-glow);}
+    #backToTop.show{opacity:1;transform:translateY(0);}#backToTop:hover{box-shadow:0 8px 30px var(--red-glow);transform:translateY(-3px);}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.footer-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:960px){.slider-arrow.prev{left:-12px;}.slider-arrow.next{right:-12px;}.slider-arrow{background:rgba(10,10,10,0.8);}}
+    @media(max-width:900px){.plans-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}.plan-card.popular{transform:scale(1);}.about-inner{grid-template-columns:1fr;}.contact-inner{grid-template-columns:1fr;}.gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,200px);}.gallery-item:nth-child(1){grid-column:span 1;grid-row:span 1;}.gallery-item:nth-child(5){grid-column:span 1;}}
+    @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}.footer-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}#about,#testimonials,#contact,#hero{background-attachment:scroll;}.site-logo .logo-name{font-size:17px;}.site-logo .logo-icon{width:34px;height:34px;}}
+    @media(max-width:600px){.review-slide{padding:28px 22px;}.slider-arrow{width:38px;height:38px;font-size:13px;}.slider-arrow.prev{left:0;}.slider-arrow.next{right:0;}.slide-quote{font-size:14px;}}
+    @media(max-width:480px){.gallery-grid{grid-template-columns:1fr;grid-template-rows:auto;}.gallery-item{height:200px;position:relative;}.hero-cta{flex-direction:column;}}
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919942846601?text=Hi!+I'm+interested+in+joining+Steel+Man+Gym+Edappadi."
+   target="_blank" id="waFloat"
+   style="position:fixed;bottom:86px;right:28px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 4px 22px rgba(37,211,102,0.55);transition:transform 0.3s,box-shadow 0.3s;"
+   title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- ══════════════════════════════════════
+     NAV — LOGO ADDED HERE
+══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- ✅ LOGO: replaces old plain text nav-logo -->
+      <a href="#hero" class="site-logo">
+        <div class="logo-icon">
+          <!-- SVG Dumbbell icon -->
+          <svg viewBox="0 0 56 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- centre bar -->
+            <rect x="14" y="9" width="28" height="4" rx="2" fill="white"/>
+            <!-- left thick plate -->
+            <rect x="4"  y="3" width="11" height="16" rx="3.5" fill="white" opacity="0.92"/>
+            <!-- left thin collar -->
+            <rect x="1"  y="6" width="5"  height="10" rx="2"   fill="white" opacity="0.60"/>
+            <!-- right thick plate -->
+            <rect x="41" y="3" width="11" height="16" rx="3.5" fill="white" opacity="0.92"/>
+            <!-- right thin collar -->
+            <rect x="50" y="6" width="5"  height="10" rx="2"   fill="white" opacity="0.60"/>
+          </svg>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-name">STEEL MAN<span class="logo-red"> GYM</span></span>
+          <span class="logo-sub">Edappadi · Tamil Nadu</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#membership">Pricing</a>
+        <a href="#achievers">Achievers</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Join Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#membership">Pricing</a>
+    <a href="#achievers">Achievers</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-body">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span>Edappadi, Tamil Nadu · Premium Fitness</span></div>
+        <h1 class="hero-title">STEEL MAN<br><span class="accent">GYM</span></h1>
+        <p class="hero-tagline">Build Strength. Burn Fat. Be Unstoppable.</p>
+        <div class="hero-pill"><i class="fas fa-map-marker-alt"></i> Edappadi, Tamil Nadu — 637105</div>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-bolt"></i> Join Now</a>
+          <a href="tel:09942846601" class="btn btn-outline"><i class="fas fa-phone"></i> 099428 46601</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="scroll-line"></div></div>
+  <div class="hero-stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-value" data-target="2000" data-suffix="+">0<span class="stat-suffix">+</span></div><div class="stat-label">Members</div></div>
+      <div class="stat-item"><div class="stat-value" data-target="15" data-suffix="+">0<span class="stat-suffix">+</span></div><div class="stat-label">Elite Trainers</div></div>
+      <div class="stat-item"><div class="stat-value" data-target="10" data-suffix="+">0<span class="stat-suffix">+</span></div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-value" data-target="30" data-suffix="+">0<span class="stat-suffix">+</span></div><div class="stat-label">Awards Won</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-photo-col reveal-left">
+        <div class="about-photo-ring">
+          <div class="about-photo-inner">
+            <img src="images/d3.img.jpeg" alt="Master DHANAPAL — Founder, Steel Man Gym"/>
+          </div>
+          <div class="about-exp-badge">
+            <div class="about-exp-badge-num">10+</div>
+            <div class="about-exp-badge-text">Years<br>Exp.</div>
+          </div>
+        </div>
+        <div class="about-google-pill">
+          <span class="pill-stars">Mr TamilNadu ,</span>
+          <span class="pill-text">Mr Salem</span>
+        </div>
+        <div class="about-name-tag">
+          <div class="master-name">DHANAPAL</div>
+          <div class="master-title">Founder & Head Coach</div>
+          <div class="master-since">Est. 2016 · Edappadi, TN</div>
+        </div>
+      </div>
+      <div class="about-content-col reveal-right">
+        <div class="about-eyebrow"><span>Who We Are</span></div>
+        <h2 class="about-heading">EDAPPADI'S MOST<br><span class="red">POWERFUL GYM</span></h2>
+        <p class="about-founded">Founded in <span>2016</span> by Master <span>DHANAPAL</span> &nbsp;·&nbsp; <span>10+ Years</span> of Expert Coaching</p>
+        <p class="about-para"><strong>Steel Man Gym</strong> was founded in 2016 by Master <strong>DHANAPAL</strong>, a dedicated fitness professional with over <strong>10+ years of experience</strong> in bodybuilding and transformation coaching. With a strong vision to build discipline, strength, and confidence among the youth of Edappadi, he established this gym to deliver real and visible results.</p>
+        <p class="about-para">Transformation is not just physical — it is a mindset forged through discipline, consistency, and the right guidance. Under the expert leadership of Master DHANAPAL, every member receives personalized support, proven workout techniques, and the motivation to go beyond their limits every single day.</p>
+        <div class="about-quote">"The master handles the gym and the boys are in excellent level and very friendly compared to other gyms." — Verified Google Review</div>
+        <div class="about-features-new">
+          <div class="about-feature-new"><i class="fas fa-dumbbell"></i> 10+ Years Expert Coaching</div>
+          <div class="about-feature-new"><i class="fas fa-star"></i> Premium Quality Equipment</div>
+          <div class="about-feature-new"><i class="fas fa-sun"></i> Morning &amp; Evening Sessions</div>
+          <div class="about-feature-new"><i class="fas fa-calendar-check"></i> Open All 7 Days</div>
+          <div class="about-feature-new"><i class="fas fa-users"></i> Friendly &amp; Motivating Environment</div>
+          <div class="about-feature-new"><i class="fas fa-map-marker-alt"></i> Edappadi, TN 637105</div>
+        </div>
+        <div class="about-cta-row">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-bolt"></i> Join Today</a>
+          <a href="tel:09942846601" class="btn btn-outline"><i class="fas fa-phone"></i> 099428 46601</a>
+          <div class="about-founded-year"><div class="fy-num">2016</div><div class="fy-label">Founded</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="container">
+    <div class="membership-header reveal">
+      <span class="section-label">Flexible Plans</span>
+      <h2 class="section-title">Membership Plans</h2>
+      <p class="section-sub" style="margin:12px auto 0">Affordable for every goal. Call or WhatsApp us for the best pricing today.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal" style="transition-delay:0.1s">
+        <div class="plan-name">Basic</div><p class="plan-desc">For beginners taking their first step into fitness.</p>
+        <div class="plan-price"><div class="plan-price-cta">Call Us</div><div class="plan-price-period">Contact for pricing · 099428 46601</div></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Gym Floor Access</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Morning OR Evening Session</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> All Equipment Usage</li>
+          <li class="plan-feature"><i class="fas fa-times no"></i><span class="no-text"> Personal Training</span></li>
+          <li class="plan-feature"><i class="fas fa-times no"></i><span class="no-text"> Nutrition Guidance</span></li>
+        </ul>
+        <a href="tel:09942846601" class="btn btn-outline plan-btn"><i class="fas fa-phone"></i> Call to Join</a>
+      </div>
+      <div class="plan-card popular reveal" style="transition-delay:0.2s">
+        <div class="popular-badge">⚡ Most Popular</div>
+        <div class="plan-name">Standard</div><p class="plan-desc">Full access — morning + evening. Best value plan.</p>
+        <div class="plan-price"><div class="plan-price-cta">Call Us</div><div class="plan-price-period">Contact for pricing · 099428 46601</div></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Full Gym Access</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Morning + Evening Sessions</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Trainer Guidance</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Nutrition Advice</li>
+          <li class="plan-feature"><i class="fas fa-times no"></i><span class="no-text"> 1-on-1 Personal Training</span></li>
+        </ul>
+        <a href="tel:09942846601" class="btn btn-primary plan-btn"><i class="fas fa-bolt"></i> Join Now</a>
+      </div>
+      <div class="plan-card reveal" style="transition-delay:0.3s">
+        <div class="plan-name">Premium</div><p class="plan-desc">Full personal coaching for maximum transformation.</p>
+        <div class="plan-price"><div class="plan-price-cta">Call Us</div><div class="plan-price-period">Contact for pricing · 099428 46601</div></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Full Gym Access</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Morning + Evening Sessions</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Personal Training Sessions</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Custom Nutrition Plan</li>
+          <li class="plan-feature"><i class="fas fa-check yes"></i> Progress Tracking</li>
+        </ul>
+        <a href="tel:09942846601" class="btn btn-outline plan-btn"><i class="fas fa-phone"></i> Call to Join</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:32px;font-size:13px;color:var(--gray);">
+      <i class="fas fa-phone-alt" style="color:var(--red);margin-right:6px;"></i>
+      Call <a href="tel:09942846601" style="color:var(--white);font-weight:700;">099428 46601</a> &nbsp;|&nbsp;
+      <a href="https://wa.me/919942846601" target="_blank" style="color:#25D366;font-weight:700;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+    </p>
+  </div>
+</section>
+
+<!-- ACHIEVERS -->
+<section id="achievers">
+  <div class="container">
+    <div class="achievers-header reveal">
+      <div class="achievers-count-badge"><i class="fas fa-trophy"></i> 10+ Successful Transformations</div>
+      <span class="section-label">Our Achievers</span>
+      <h2 class="section-title">Real Results.<br>Real Members.</h2>
+    </div>
+    <p class="achievers-subtitle reveal">Real Results.&nbsp; <span>Real Members.</span>&nbsp; Real Strength.</p>
+    <div class="achievers-grid" id="achieversGrid"></div>
+    <div class="achievers-cta reveal">
+      <a href="#contact" class="btn btn-primary"><i class="fas fa-bolt"></i> Start Your Transformation</a>
+      <a href="https://wa.me/919942846601?text=Hi!+I+want+results+like+your+members." target="_blank" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
+    </div>
+    <p class="achievers-note reveal"><i class="fas fa-sync-alt"></i> Images shuffle randomly on every page visit — updated regularly with new member achievements.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="section-label">Real Google Reviews</span>
+        <h2 class="section-title">What Our Members Say</h2>
+      </div>
+      <div class="google-rating-bar reveal">
+        <div class="google-rating-num">5.0</div>
+        <div class="google-rating-right">
+          <div class="google-stars-big">★★★★★</div>
+          <div class="google-label">Google Rating · Verified Real Reviews</div>
+        </div>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider-quote-mark" aria-hidden="true">"</div>
+        <button class="slider-arrow prev" id="sliderPrev" aria-label="Previous review"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-track" id="sliderTrack">
+          <div class="review-slide active" data-index="0"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#6c63ff,#8b5cf6);">L</div><div><div class="slide-name">Lovely Naveen</div><div class="slide-stars">★★★★★</div><div class="slide-meta">3 years ago · 1 review</div></div></div><p class="slide-quote">Steel man gym is good on powerful Gym. Ambience will just blow you off! Proud to say that out of the four to five gyms I visited, this one stands out the most. Highly recommended!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="1"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">N</div><div><div class="slide-name">Narendhiran Naren</div><div class="slide-stars">★★★★★</div><div class="slide-meta">5 years ago · 3 reviews</div></div></div><p class="slide-quote">One of the best coach in my area and good equipments in our gym. If you're looking for quality coaching and the right environment to transform yourself, this is the place.</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="2"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">N</div><div><div class="slide-name">Nantha Gopal</div><div class="slide-stars">★★★★★</div><div class="slide-meta">2 years ago · 3 reviews</div></div></div><p class="slide-quote">Atmosphere is excellent and equipment are in very good condition. I strongly recommend this gym. The master handles the gym and the boys are in excellent level and very friendly compared to other gyms.</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="3"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#e8000d,#b0000a);">M</div><div><div class="slide-name">Moorthi S</div><div class="slide-stars">★★★★★</div><div class="slide-meta">3 years ago · 1 review</div></div></div><p class="slide-quote">Very powerful gym with a good trainer. Join this gym for quality materials. That never-give-up spirit drives you as a champion every single day.</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="4"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c);">M</div><div><div class="slide-name">Mathesh Mathesh</div><div class="slide-stars">★★★★★</div><div class="slide-meta">5 years ago · 1 review</div></div></div><p class="slide-quote">Well training in body fitness awesome change coaches thank u master!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="5"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">T</div><div><div class="slide-name">Tamil Selvan</div><div class="slide-stars">★★★★★</div><div class="slide-meta">2 years ago · 1 review</div></div></div><p class="slide-quote">Very good training master and very good equipment. Good environment!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="6"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">P</div><div><div class="slide-name">Ponraja K</div><div class="slide-stars">★★★★★</div><div class="slide-meta">7 years ago · 2 reviews</div></div></div><p class="slide-quote">Awesome training in body fitness. Super!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="7"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#e8000d,#b0000a);">R</div><div><div class="slide-name">Ramesh Gym</div><div class="slide-stars">★★★★★</div><div class="slide-meta">7 years ago · 2 reviews</div></div></div><p class="slide-quote">Friendly coaching in body fitness awesome!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="8"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#10b981,#047857);">J</div><div><div class="slide-name">Jhon Son</div><div class="slide-stars">★★★★★</div><div class="slide-meta">7 years ago · 2 reviews</div></div></div><p class="slide-quote">Amazing result center in body fitness. Thanks master!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="9"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);">P</div><div><div class="slide-name">P Praba</div><div class="slide-stars">★★★★★</div><div class="slide-meta">5 years ago · Local Guide · 9 reviews</div></div></div><p class="slide-quote">Join with us.. If you want a stronger body, this is the place to be!</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+          <div class="review-slide" data-index="10"><div class="slide-top"><div class="slide-avatar" style="background:linear-gradient(135deg,#ec4899,#be185d);">G</div><div><div class="slide-name">Gowtham Gowtham</div><div class="slide-stars">★★★★★</div><div class="slide-meta">11 months ago · 1 review</div></div></div><p class="slide-quote">God of the gym! This place is on another level entirely.</p><div class="slide-badge"><i class="fab fa-google"></i> Verified Google Review</div></div>
+        </div>
+        <button class="slider-arrow next" id="sliderNext" aria-label="Next review"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="slide-counter" id="slideCounter"></div>
+      <div class="slider-progress"><div class="slider-progress-fill" id="progressFill"></div></div>
+      <div class="testimonials-cta reveal">
+        <a href="https://maps.google.com/?q=Steel+Man+Gym+Edappadi" target="_blank" class="btn btn-primary"><i class="fab fa-google"></i> See All Reviews on Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <span class="section-label">Inside Steel Man Gym</span>
+      <h2 class="section-title">The Experience</h2>
+      <p class="section-sub" style="margin:12px auto 0">Step inside Edappadi's most powerful and friendly training environment.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item"><div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80')"></div><div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gallery-item"><div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80')"></div><div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gallery-item"><div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80')"></div><div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gallery-item"><div class="gallery-bg" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80')"></div><div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal-left">
+        <span class="section-label">Find Us & Join</span>
+        <h2 class="section-title">Get In Touch<br>Today</h2>
+        <p class="section-sub">Walk in, call, or WhatsApp us anytime. We're ready to help you start your transformation.</p>
+        <div class="contact-details">
+          <div class="contact-detail"><div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-detail-label">Location</div><div class="contact-detail-text">Edappadi, Tamil Nadu — PIN 637105</div></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div><div><div class="contact-detail-label">Phone</div><div class="contact-detail-text"><a href="tel:09942846601">099428 46601</a></div></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon" style="color:#25D366;border-color:rgba(37,211,102,0.4);background:rgba(37,211,102,0.1);"><i class="fab fa-whatsapp"></i></div><div><div class="contact-detail-label">WhatsApp</div><div class="contact-detail-text"><a href="https://wa.me/919942846601" target="_blank">Chat on WhatsApp → 099428 46601</a></div></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><i class="fas fa-sun"></i></div><div><div class="contact-detail-label">Morning Session · All 7 Days</div><div class="contact-detail-text">5:01 AM – 9:00 AM</div></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><i class="fas fa-moon"></i></div><div><div class="contact-detail-label">Evening Session · All 7 Days</div><div class="contact-detail-text">5:01 PM – 9:00 PM</div></div></div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=Steel+Man+Gym,+Edappadi,+Tamil+Nadu+637105,+India&output=embed&z=16" width="100%" height="420" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Steel Man Gym — Edappadi, Tamil Nadu 637105"></iframe>
+        </div>
+        <div class="map-open-link">
+          <a href="https://maps.google.com/?q=Steel+Man+Gym,+Edappadi,+Tamil+Nadu+637105" target="_blank"><i class="fas fa-external-link-alt"></i>&nbsp; Open in Google Maps</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal-right">
+        <div class="form-title">Start Your Journey</div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input id="fFirstName" type="text" placeholder="Your name" required /></div>
+            <div class="form-group"><label>Last Name</label><input id="fLastName" type="text" placeholder="Last name" /></div>
+          </div>
+          <div class="form-group"><label>Phone Number</label><input id="fPhone" type="tel" placeholder="Your mobile number" required /></div>
+          <div class="form-group"><label>Preferred Session</label><select id="fSession"><option value="">Select preference...</option><option>Morning (5:01 AM – 9:00 AM)</option><option>Evening (5:01 PM – 9:00 PM)</option><option>Both Sessions</option></select></div>
+          <div class="form-group"><label>I'm Interested In</label><select id="fProgram"><option value="">Select a program...</option><option>Personal Training</option><option>Strength Training</option><option>Cardio & HIIT</option><option>CrossFit</option><option>Yoga & Zumba</option><option>Group Classes</option></select></div>
+          <div class="form-group"><label>Your Goal (Optional)</label><textarea id="fGoal" placeholder="Tell us about your fitness goals..."></textarea></div>
+          <button type="submit" class="btn btn-primary form-submit"><i class="fab fa-whatsapp"></i> Send Enquiry on WhatsApp</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <i class="fab fa-whatsapp" style="font-size:42px;display:block;margin-bottom:12px;color:#25D366;"></i>
+          Opening WhatsApp...<br><small style="font-size:12px;font-weight:400;opacity:0.7;">Your enquiry is being sent to Master DHANAPAL on WhatsApp.</small>
+        </div>
+        <div class="wa-box">
+          <i class="fab fa-whatsapp"></i>
+          <div><div class="wa-box-label">Quick Contact via WhatsApp</div><a href="https://wa.me/919942846601?text=Hi!+I'm+interested+in+joining+Steel+Man+Gym+Edappadi." target="_blank">Message us → 099428 46601</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER — LOGO ADDED HERE
+══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <!-- ✅ LOGO in footer — larger variant -->
+        <a href="#hero" class="site-logo logo-footer">
+          <div class="logo-icon">
+            <svg viewBox="0 0 56 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="9"  width="28" height="4"  rx="2"   fill="white"/>
+              <rect x="4"  y="3"  width="11" height="16" rx="3.5" fill="white" opacity="0.92"/>
+              <rect x="1"  y="6"  width="5"  height="10" rx="2"   fill="white" opacity="0.60"/>
+              <rect x="41" y="3"  width="11" height="16" rx="3.5" fill="white" opacity="0.92"/>
+              <rect x="50" y="6"  width="5"  height="10" rx="2"   fill="white" opacity="0.60"/>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">STEEL MAN<span class="logo-red"> GYM</span></span>
+            <span class="logo-sub">Edappadi · Tamil Nadu · Est. 2016</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">Build Strength. Burn Fat. Be Unstoppable. Edappadi's most powerful fitness destination — where champions are made every day.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/steel_men_gym_edappadi_?igsh=cHJ6ZXR3bXo2ZWJ1" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/919942846601" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:09942846601" aria-label="Call"><i class="fas fa-phone"></i></a>
+          <a href="https://maps.google.com/?q=Steel+Man+Gym+Edappadi" target="_blank" aria-label="Maps"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#achievers">Our Achievers</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours — All 7 Days</h4>
+        <ul>
+          <li><a href="#contact">🌅 Morning: 5:01 AM – 9:00 AM</a></li>
+          <li><a href="#contact">🌆 Evening: 5:01 PM – 9:00 PM</a></li>
+          <li><a href="#contact">Sun–Sat: Open Every Day</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:09942846601"><i class="fas fa-phone" style="width:14px;color:var(--red);"></i> 099428 46601</a></li>
+          <li><a href="https://wa.me/919942846601" target="_blank"><i class="fab fa-whatsapp" style="width:14px;color:#25D366;"></i> WhatsApp</a></li>
+          <li><a href="https://maps.google.com/?q=Steel+Man+Gym+Edappadi" target="_blank"><i class="fas fa-map-marker-alt" style="width:14px;color:var(--red);"></i> Edappadi, TN 637105</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 <span>Steel Man Gym</span>. All rights reserved. Edappadi, Tamil Nadu 637105.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="https://maps.google.com/?q=Steel+Man+Gym+Edappadi" target="_blank">Find Us on Maps</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+/* Nav */
+const navbar=document.getElementById('navbar'),btt=document.getElementById('backToTop'),waFloat=document.getElementById('waFloat');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>60);btt.classList.toggle('show',window.scrollY>400);});
+waFloat.addEventListener('mouseover',()=>{waFloat.style.transform='translateY(-3px)';waFloat.style.boxShadow='0 8px 30px rgba(37,211,102,0.7)';});
+waFloat.addEventListener('mouseout',()=>{waFloat.style.transform='';waFloat.style.boxShadow='0 4px 22px rgba(37,211,102,0.55)';});
+
+/* Hamburger */
+const ham=document.getElementById('hamburger'),mob=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open');});
+mob.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{ham.classList.remove('open');mob.classList.remove('open');}));
+
+/* Scroll reveal */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){if(!e.target.style.transitionDelay){const siblings=[...e.target.parentElement.children].filter(el=>el.classList.contains('reveal')||el.classList.contains('reveal-left')||el.classList.contains('reveal-right'));e.target.style.transitionDelay=(siblings.indexOf(e.target)*0.08)+'s';}e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+/* Back to top */
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* Active nav */
+const secs=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});navLinks.forEach(l=>{l.style.color=l.getAttribute('href')==='#'+cur?'var(--white)':'';});});
+
+/* Form → WhatsApp */
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var firstName=document.getElementById('fFirstName').value.trim();
+  var lastName=document.getElementById('fLastName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var session=document.getElementById('fSession').value;
+  var program=document.getElementById('fProgram').value;
+  var goal=document.getElementById('fGoal').value.trim();
+  document.getElementById('fFirstName').style.borderColor=!firstName?'#e8000d':'';
+  document.getElementById('fPhone').style.borderColor=!phone?'#e8000d':'';
+  if(!firstName||!phone)return;
+  var name=firstName+(lastName?' '+lastName:'');
+  var msg='New Enquiry — Steel Man Gym\nName: '+name+'\nPhone: '+phone+'\n';
+  if(session)msg+='Session: '+session+'\n';
+  if(program)msg+='Interested In: '+program+'\n';
+  if(goal)msg+='Goal: '+goal+'\n';
+  msg+='\nI am interested in joining Steel Man Gym, Edappadi. Please contact me!';
+  this.style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+  window.open('https://wa.me/919942846601?text='+encodeURIComponent(msg),'_blank');
+});
+
+/* Count-up */
+(function(){
+  function easeOutExpo(t){return t===1?1:1-Math.pow(2,-10*t);}
+  function countUp(el,target,duration,delay){setTimeout(function(){el.classList.add('visible');var suffix=el.dataset.suffix||'';var start=performance.now();function tick(now){var prog=Math.min((now-start)/duration,1);el.innerHTML=Math.round(easeOutExpo(prog)*target)+(suffix?'<span class="stat-suffix">'+suffix+'</span>':'');if(prog<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);},delay);}
+  var statEls=document.querySelectorAll('.stat-value[data-target]'),animated=false;
+  var sObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting&&!animated){animated=true;statEls.forEach(function(el,i){countUp(el,parseInt(el.dataset.target),1800,i*140);});sObs.disconnect();}});},{threshold:0.4});
+  var bar=document.querySelector('.hero-stats-bar');if(bar)sObs.observe(bar);
+})();
+
+/* Slider */
+(function(){
+  var INTERVAL=5000,slides=document.querySelectorAll('.review-slide'),dotsWrap=document.getElementById('sliderDots'),prevBtn=document.getElementById('sliderPrev'),nextBtn=document.getElementById('sliderNext'),counter=document.getElementById('slideCounter'),fillEl=document.getElementById('progressFill'),total=slides.length,current=0,timer=null,isPaused=false;
+  slides.forEach(function(_,i){var dot=document.createElement('button');dot.className='slider-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Review '+(i+1));dot.addEventListener('click',function(){goTo(i);startAuto();});dotsWrap.appendChild(dot);});
+  var dots=dotsWrap.querySelectorAll('.slider-dot');
+  function goTo(index,dir){if(index===current)return;var out=current;current=(index+total)%total;slides[out].classList.add('exit');slides[out].classList.remove('active');slides[current].style.transform=(dir!=='prev')?'translateX(60px)':'translateX(-60px)';slides[current].style.opacity='0';slides[current].classList.add('active');void slides[current].offsetWidth;slides[current].style.transform='';slides[current].style.opacity='';setTimeout(function(){slides[out].classList.remove('exit');slides[out].style.transform='';slides[out].style.opacity='';},600);updateUI();resetProgress();}
+  function next(){goTo(current+1,'next');}function prev(){goTo(current-1,'prev');}
+  function updateUI(){dots.forEach(function(d,i){d.classList.toggle('active',i===current);});counter.innerHTML='<span>'+(current+1)+'</span> / '+total;}
+  function resetProgress(){fillEl.style.transition='none';fillEl.style.width='0%';void fillEl.offsetWidth;fillEl.style.transition='width '+INTERVAL+'ms linear';fillEl.style.width='100%';}
+  function startAuto(){clearInterval(timer);timer=setInterval(function(){if(!isPaused)next();},INTERVAL);}
+  var wrapper=document.querySelector('.slider-wrapper');
+  wrapper.addEventListener('mouseenter',function(){isPaused=true;var c=getComputedStyle(fillEl).width;fillEl.style.transition='none';fillEl.style.width=c;});
+  wrapper.addEventListener('mouseleave',function(){isPaused=false;resetProgress();});
+  var tX=0;
+  wrapper.addEventListener('touchstart',function(e){tX=e.touches[0].clientX;},{passive:true});
+  wrapper.addEventListener('touchend',function(e){var d=tX-e.changedTouches[0].clientX;if(Math.abs(d)>40){d>0?next():prev();startAuto();}});
+  nextBtn.addEventListener('click',function(){next();startAuto();});prevBtn.addEventListener('click',function(){prev();startAuto();});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){next();startAuto();}if(e.key==='ArrowLeft'){prev();startAuto();}});
+  updateUI();resetProgress();startAuto();
+})();
+
+/* Achievers */
+(function(){
+  var pool=[
+    {url:'images/d6.img.jpeg',name:'Manikandan',tag:'Mr TamilNadu Junior Gold with over all champions'},{url:'images/d4.img.jpeg',name:'',tag:''},
+    {url:'images/d5.img.jpeg',name:'',tag:''},{url:'images/d2.img.jpeg',name:'',tag:''},
+    {url:'images/d7.img.jpeg',name:'',tag:''},{url:'images/d10.img.jpeg',name:'',tag:''},
+    {url:'images/d8.img.jpeg',name:'',tag:''},{url:'images/d12.img.jpeg',name:'',tag:''},
+    {url:'images/d9.img.jpeg',name:'',tag:''},{url:'images/d14.img.jpeg',name:'Manikandan',tag:'Mr TamilNadu Junior Gold with over all champions'},
+  ];
+  function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var items=shuffle(pool).slice(0,10),featuredCols=[0,6];
+  var grid=document.getElementById('achieversGrid');
+  items.forEach(function(item,i){var div=document.createElement('div');div.className='achiever-item'+(featuredCols.indexOf(i)!==-1?' feat-col':'');div.innerHTML='<div class="achiever-img-wrap"><img src="'+item.url+'" alt="Transformation" loading="lazy"/></div><div class="achiever-overlay"></div><span class="achiever-badge">✓ Transformation</span><div class="achiever-label"><div class="achiever-label-name">'+item.name+'</div><div class="achiever-label-tag">'+item.tag+'</div></div>';grid.appendChild(div);});
+  var aObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');aObs.unobserve(entry.target);}});},{threshold:0.07,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.achiever-item').forEach(function(el){aObs.observe(el);});
+})();
+</script>
+</body>
+</html>
